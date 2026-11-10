@@ -1,5 +1,5 @@
 ---
-stage: built
+stage: verified
 layer: marts
 grain: one row per order
 resource: model.dbt_fundamentals_on_demand.fct_orders

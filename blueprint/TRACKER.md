@@ -8,20 +8,20 @@ This is a mock environment: `verified` means the local checks pass, and `live` c
 
 | Slice | Stage | Nodes | Waiting | Next action | Evidence | Updated |
 | --- | --- | --- | --- | --- | --- | --- |
-| orders | specified | 5 built, 1 specified | stg_jaffle_shop__orders (on raw_orders) | [raw_orders](nodes/raw_orders.md): add tests: unique(id), not_null(id), not_null(user_id) | run b9ac1501 at commit 5d7ac17 | 2026-11-10 |
+| orders | specified | 5 verified, 1 specified | - | [order_list](nodes/order_list.md): no built check exists for this kind of node yet | run 455bb3e1 at commit c95866c | 2026-11-10 |
 
 ## Nodes
 
 | Node | Layer | Stage | Slices | Checks passing | Next action |
 | --- | --- | --- | --- | --- | --- |
 | [raw_customers](nodes/raw_customers.md) | sources | verified | - | built 3 of 3, verified 2 of 2 | - |
-| [raw_orders](nodes/raw_orders.md) | sources | built | orders | built 3 of 3, verified 0 of 3 | add tests: unique(id), not_null(id), not_null(user_id) |
-| [raw_payments](nodes/raw_payments.md) | sources | built | orders | built 3 of 3, verified 0 of 3 | add tests: unique(id), not_null(id), not_null(orderid) |
+| [raw_orders](nodes/raw_orders.md) | sources | verified | orders | built 3 of 3, verified 3 of 3 | - |
+| [raw_payments](nodes/raw_payments.md) | sources | verified | orders | built 3 of 3, verified 3 of 3 | - |
 | [stg_jaffle_shop__customers](nodes/stg_jaffle_shop__customers.md) | staging | verified | - | built 5 of 5, verified 2 of 2 | - |
-| [stg_jaffle_shop__orders](nodes/stg_jaffle_shop__orders.md) | staging | built | orders | built 5 of 5, verified 4 of 4 | waits on raw_orders to reach verified |
-| [stg_stripe__payments](nodes/stg_stripe__payments.md) | staging | built | orders | built 5 of 5, verified 1 of 6 | add tests: unique(payment_id), not_null(payment_id), not_null(order_id), accepted_values(payment_status), and 1 more |
+| [stg_jaffle_shop__orders](nodes/stg_jaffle_shop__orders.md) | staging | verified | orders | built 5 of 5, verified 4 of 4 | - |
+| [stg_stripe__payments](nodes/stg_stripe__payments.md) | staging | verified | orders | built 5 of 5, verified 6 of 6 | - |
 | [customer_orders_legacy](nodes/customer_orders_legacy.md) | marts | built | - | built 5 of 5 | name a test or check in the spec |
 | [dim_customers](nodes/dim_customers.md) | marts | built | - | built 5 of 5 | name a test or check in the spec |
 | [fct_customer_orders](nodes/fct_customer_orders.md) | marts | built | - | built 5 of 5 | name a test or check in the spec |
-| [fct_orders](nodes/fct_orders.md) | marts | built | orders | built 5 of 5, verified 0 of 6 | add tests: unique(order_id), not_null(order_id), not_null(customer_id), not_null(order_date), and 2 more |
+| [fct_orders](nodes/fct_orders.md) | marts | verified | orders | built 5 of 5, verified 6 of 6 | - |
 | [order_list](nodes/order_list.md) | screens | specified | orders | - | no built check exists for this kind of node yet |

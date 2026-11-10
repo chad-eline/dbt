@@ -1,5 +1,5 @@
 ---
-stage: built
+stage: verified
 layer: sources
 system: payment processor
 resource: source.dbt_fundamentals_on_demand.stripe.payment

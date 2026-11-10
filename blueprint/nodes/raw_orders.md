@@ -1,5 +1,5 @@
 ---
-stage: built
+stage: verified
 layer: sources
 system: shop application database
 resource: source.dbt_fundamentals_on_demand.jaffle_shop.orders

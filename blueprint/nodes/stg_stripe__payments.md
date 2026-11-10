@@ -1,5 +1,5 @@
 ---
-stage: built
+stage: verified
 layer: staging
 grain: one row per payment attempt
 resource: model.dbt_fundamentals_on_demand.stg_stripe__payments

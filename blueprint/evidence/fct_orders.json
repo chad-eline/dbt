@@ -1,13 +1,13 @@
 {
   "node": "fct_orders",
-  "stage": "built",
-  "own_stage": "built",
+  "stage": "verified",
+  "own_stage": "verified",
   "waiting_on": [],
   "spec_sha": "9b052065bda47daf",
   "run": {
-    "id": "b9ac1501-910f-4806-9226-b540fe6f5486",
-    "at": "2026-11-10T21:55:56.797915Z",
-    "git_sha": "5d7ac17850bda4dcec5364999f26e582c2cd7a83",
+    "id": "455bb3e1-6626-4999-b532-bd2c072b1f82",
+    "at": "2026-11-10T21:59:13.283837Z",
+    "git_sha": "c95866cb6e6425be2b4039a39b01637745345697",
     "git_dirty": false
   },
   "checks": [
@@ -17,11 +17,11 @@
     {"claim": "built", "check": "relation exists", "result": "pass", "detail": ""},
     {"claim": "built", "check": "columns match the spec", "result": "pass", "detail": ""},
     {"claim": "built", "check": "reads match the spec", "result": "pass", "detail": ""},
-    {"claim": "verified", "check": "unique(order_id)", "result": "missing", "detail": "no such test in the build"},
-    {"claim": "verified", "check": "not_null(order_id)", "result": "missing", "detail": "no such test in the build"},
-    {"claim": "verified", "check": "not_null(customer_id)", "result": "missing", "detail": "no such test in the build"},
-    {"claim": "verified", "check": "not_null(order_date)", "result": "missing", "detail": "no such test in the build"},
-    {"claim": "verified", "check": "not_null(amount)", "result": "missing", "detail": "no such test in the build"},
-    {"claim": "verified", "check": "assert_fct_orders_amount_ties_to_payments", "result": "missing", "detail": "no such test in the build"}
+    {"claim": "verified", "check": "unique(order_id)", "result": "pass", "detail": ""},
+    {"claim": "verified", "check": "not_null(order_id)", "result": "pass", "detail": ""},
+    {"claim": "verified", "check": "not_null(customer_id)", "result": "pass", "detail": ""},
+    {"claim": "verified", "check": "not_null(order_date)", "result": "pass", "detail": ""},
+    {"claim": "verified", "check": "not_null(amount)", "result": "pass", "detail": ""},
+    {"claim": "verified", "check": "assert_fct_orders_amount_ties_to_payments", "result": "pass", "detail": ""}
   ]
 }
