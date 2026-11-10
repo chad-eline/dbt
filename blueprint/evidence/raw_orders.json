@@ -1,0 +1,22 @@
+{
+  "node": "raw_orders",
+  "stage": "built",
+  "own_stage": "built",
+  "waiting_on": [],
+  "spec_sha": "0d9224129e60c0f7",
+  "run": {
+    "id": "b9ac1501-910f-4806-9226-b540fe6f5486",
+    "at": "2026-11-10T21:55:56.797915Z",
+    "git_sha": "5d7ac17850bda4dcec5364999f26e582c2cd7a83",
+    "git_dirty": false
+  },
+  "checks": [
+    {"claim": "specified", "check": "design check", "result": "pass", "detail": ""},
+    {"claim": "built", "check": "exists in the build", "result": "pass", "detail": ""},
+    {"claim": "built", "check": "relation exists", "result": "pass", "detail": ""},
+    {"claim": "built", "check": "columns match the spec", "result": "pass", "detail": ""},
+    {"claim": "verified", "check": "unique(id)", "result": "missing", "detail": "no such test in the build"},
+    {"claim": "verified", "check": "not_null(id)", "result": "missing", "detail": "no such test in the build"},
+    {"claim": "verified", "check": "not_null(user_id)", "result": "missing", "detail": "no such test in the build"}
+  ]
+}

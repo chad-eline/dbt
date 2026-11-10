@@ -1,0 +1,42 @@
+{
+	"nodes":[
+		{"id":"bp-lane-screens","type":"group","x":-40,"y":0,"width":2080,"height":480,"label":"screens"},
+		{"id":"bp-lane-marts","type":"group","x":-40,"y":600,"width":2080,"height":480,"label":"marts"},
+		{"id":"bp-lane-staging","type":"group","x":-40,"y":1200,"width":2080,"height":480,"label":"staging"},
+		{"id":"bp-lane-sources","type":"group","x":-40,"y":1800,"width":2080,"height":480,"label":"sources"},
+		{"id":"bp-node-order_list","type":"file","file":"blueprint/nodes/order_list.md","x":1560,"y":40,"width":440,"height":400,"color":"3"},
+		{"id":"bp-node-customer_orders_legacy","type":"file","file":"blueprint/nodes/customer_orders_legacy.md","x":0,"y":640,"width":440,"height":400,"color":"5"},
+		{"id":"bp-node-dim_customers","type":"file","file":"blueprint/nodes/dim_customers.md","x":520,"y":640,"width":440,"height":400,"color":"5"},
+		{"id":"bp-node-fct_customer_orders","type":"file","file":"blueprint/nodes/fct_customer_orders.md","x":1040,"y":640,"width":440,"height":400,"color":"5"},
+		{"id":"bp-node-fct_orders","type":"file","file":"blueprint/nodes/fct_orders.md","x":1560,"y":640,"width":440,"height":400,"color":"5"},
+		{"id":"bp-node-stg_jaffle_shop__customers","type":"file","file":"blueprint/nodes/stg_jaffle_shop__customers.md","x":0,"y":1240,"width":440,"height":400,"color":"4"},
+		{"id":"bp-node-stg_jaffle_shop__orders","type":"file","file":"blueprint/nodes/stg_jaffle_shop__orders.md","x":520,"y":1240,"width":440,"height":400,"color":"5"},
+		{"id":"bp-node-stg_stripe__payments","type":"file","file":"blueprint/nodes/stg_stripe__payments.md","x":1040,"y":1240,"width":440,"height":400,"color":"5"},
+		{"id":"bp-node-raw_customers","type":"file","file":"blueprint/nodes/raw_customers.md","x":0,"y":1840,"width":440,"height":400,"color":"4"},
+		{"id":"bp-node-raw_orders","type":"file","file":"blueprint/nodes/raw_orders.md","x":520,"y":1840,"width":440,"height":400,"color":"5"},
+		{"id":"bp-node-raw_payments","type":"file","file":"blueprint/nodes/raw_payments.md","x":1040,"y":1840,"width":440,"height":400,"color":"5"},
+		{"id":"bp-title","type":"text","x":-40,"y":-520,"width":520,"height":400,"text":"# Jaffle shop\nEach card is a node file: open it to read or edit the spec. Lanes run upstream (bottom) to downstream (top). Card color is the node's stage, set by sync from evidence. A red arrow means the node at its head is held back by the node at its tail."},
+		{"id":"bp-legend-proposed","type":"text","x":560,"y":-520,"width":200,"height":60,"text":"**proposed**"},
+		{"id":"bp-legend-specified","type":"text","x":560,"y":-420,"width":200,"height":60,"text":"**specified**","color":"3"},
+		{"id":"bp-legend-built","type":"text","x":560,"y":-320,"width":200,"height":60,"text":"**built**","color":"5"},
+		{"id":"bp-legend-verified","type":"text","x":560,"y":-220,"width":200,"height":60,"text":"**verified**","color":"4"},
+		{"id":"bp-tracker","type":"file","file":"blueprint/TRACKER.md","x":840,"y":-520,"width":1200,"height":400}
+	],
+	"edges":[
+		{"id":"bp-edge-raw_customers--stg_jaffle_shop__customers","fromNode":"bp-node-raw_customers","fromSide":"top","toNode":"bp-node-stg_jaffle_shop__customers","toSide":"bottom"},
+		{"id":"bp-edge-raw_orders--stg_jaffle_shop__orders","fromNode":"bp-node-raw_orders","fromSide":"top","toNode":"bp-node-stg_jaffle_shop__orders","toSide":"bottom","color":"1"},
+		{"id":"bp-edge-raw_payments--stg_stripe__payments","fromNode":"bp-node-raw_payments","fromSide":"top","toNode":"bp-node-stg_stripe__payments","toSide":"bottom"},
+		{"id":"bp-edge-raw_customers--customer_orders_legacy","fromNode":"bp-node-raw_customers","fromSide":"top","toNode":"bp-node-customer_orders_legacy","toSide":"bottom"},
+		{"id":"bp-edge-raw_orders--customer_orders_legacy","fromNode":"bp-node-raw_orders","fromSide":"top","toNode":"bp-node-customer_orders_legacy","toSide":"bottom"},
+		{"id":"bp-edge-raw_payments--customer_orders_legacy","fromNode":"bp-node-raw_payments","fromSide":"top","toNode":"bp-node-customer_orders_legacy","toSide":"bottom"},
+		{"id":"bp-edge-stg_jaffle_shop__customers--dim_customers","fromNode":"bp-node-stg_jaffle_shop__customers","fromSide":"top","toNode":"bp-node-dim_customers","toSide":"bottom"},
+		{"id":"bp-edge-stg_jaffle_shop__orders--dim_customers","fromNode":"bp-node-stg_jaffle_shop__orders","fromSide":"top","toNode":"bp-node-dim_customers","toSide":"bottom"},
+		{"id":"bp-edge-stg_stripe__payments--dim_customers","fromNode":"bp-node-stg_stripe__payments","fromSide":"top","toNode":"bp-node-dim_customers","toSide":"bottom"},
+		{"id":"bp-edge-raw_customers--fct_customer_orders","fromNode":"bp-node-raw_customers","fromSide":"top","toNode":"bp-node-fct_customer_orders","toSide":"bottom"},
+		{"id":"bp-edge-raw_orders--fct_customer_orders","fromNode":"bp-node-raw_orders","fromSide":"top","toNode":"bp-node-fct_customer_orders","toSide":"bottom"},
+		{"id":"bp-edge-raw_payments--fct_customer_orders","fromNode":"bp-node-raw_payments","fromSide":"top","toNode":"bp-node-fct_customer_orders","toSide":"bottom"},
+		{"id":"bp-edge-stg_jaffle_shop__orders--fct_orders","fromNode":"bp-node-stg_jaffle_shop__orders","fromSide":"top","toNode":"bp-node-fct_orders","toSide":"bottom"},
+		{"id":"bp-edge-stg_stripe__payments--fct_orders","fromNode":"bp-node-stg_stripe__payments","fromSide":"top","toNode":"bp-node-fct_orders","toSide":"bottom"},
+		{"id":"bp-edge-fct_orders--order_list","fromNode":"bp-node-fct_orders","fromSide":"top","toNode":"bp-node-order_list","toSide":"bottom"}
+	]
+}

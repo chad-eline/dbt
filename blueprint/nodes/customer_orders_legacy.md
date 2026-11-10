@@ -1,4 +1,5 @@
 ---
+stage: built
 layer: marts
 grain: one row per order
 resource: model.dbt_fundamentals_on_demand.customer_orders_legacy

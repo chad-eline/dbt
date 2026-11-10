@@ -1,4 +1,5 @@
 ---
+stage: built
 layer: staging
 grain: one row per order
 resource: model.dbt_fundamentals_on_demand.stg_jaffle_shop__orders

@@ -1,4 +1,5 @@
 ---
+stage: built
 layer: marts
 grain: one row per customer
 resource: model.dbt_fundamentals_on_demand.dim_customers

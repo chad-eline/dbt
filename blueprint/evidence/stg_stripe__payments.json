@@ -1,0 +1,27 @@
+{
+  "node": "stg_stripe__payments",
+  "stage": "built",
+  "own_stage": "built",
+  "waiting_on": [],
+  "spec_sha": "86b184f340086fcb",
+  "run": {
+    "id": "b9ac1501-910f-4806-9226-b540fe6f5486",
+    "at": "2026-11-10T21:55:56.797915Z",
+    "git_sha": "5d7ac17850bda4dcec5364999f26e582c2cd7a83",
+    "git_dirty": false
+  },
+  "checks": [
+    {"claim": "specified", "check": "design check", "result": "pass", "detail": ""},
+    {"claim": "built", "check": "exists in the build", "result": "pass", "detail": ""},
+    {"claim": "built", "check": "ran successfully", "result": "pass", "detail": "success"},
+    {"claim": "built", "check": "relation exists", "result": "pass", "detail": ""},
+    {"claim": "built", "check": "columns match the spec", "result": "pass", "detail": ""},
+    {"claim": "built", "check": "reads match the spec", "result": "pass", "detail": ""},
+    {"claim": "verified", "check": "unique(payment_id)", "result": "missing", "detail": "no such test in the build"},
+    {"claim": "verified", "check": "not_null(payment_id)", "result": "missing", "detail": "no such test in the build"},
+    {"claim": "verified", "check": "not_null(order_id)", "result": "missing", "detail": "no such test in the build"},
+    {"claim": "verified", "check": "accepted_values(payment_status)", "result": "missing", "detail": "no such test in the build"},
+    {"claim": "verified", "check": "not_null(payment_amount)", "result": "missing", "detail": "no such test in the build"},
+    {"claim": "verified", "check": "assert_positive_total_for_payments", "result": "pass", "detail": ""}
+  ]
+}
