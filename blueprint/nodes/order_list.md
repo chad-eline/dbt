@@ -1,5 +1,5 @@
 ---
-stage: specified
+stage: verified
 layer: screens
 resource: mock/screens/order_list.html
 reads: [fct_orders]

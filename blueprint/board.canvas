@@ -4,7 +4,7 @@
 		{"id":"bp-lane-marts","type":"group","x":-40,"y":600,"width":2080,"height":480,"label":"marts"},
 		{"id":"bp-lane-staging","type":"group","x":-40,"y":1200,"width":2080,"height":480,"label":"staging"},
 		{"id":"bp-lane-sources","type":"group","x":-40,"y":1800,"width":2080,"height":480,"label":"sources"},
-		{"id":"bp-node-order_list","type":"file","file":"blueprint/nodes/order_list.md","x":1560,"y":40,"width":440,"height":400,"color":"3"},
+		{"id":"bp-node-order_list","type":"file","file":"blueprint/nodes/order_list.md","x":1560,"y":40,"width":440,"height":400,"color":"4"},
 		{"id":"bp-node-customer_orders_legacy","type":"file","file":"blueprint/nodes/customer_orders_legacy.md","x":0,"y":640,"width":440,"height":400,"color":"5"},
 		{"id":"bp-node-dim_customers","type":"file","file":"blueprint/nodes/dim_customers.md","x":520,"y":640,"width":440,"height":400,"color":"5"},
 		{"id":"bp-node-fct_customer_orders","type":"file","file":"blueprint/nodes/fct_customer_orders.md","x":1040,"y":640,"width":440,"height":400,"color":"5"},

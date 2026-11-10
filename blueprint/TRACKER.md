@@ -8,7 +8,7 @@ This is a mock environment: `verified` means the local checks pass, and `live` c
 
 | Slice | Stage | Nodes | Waiting | Next action | Evidence | Updated |
 | --- | --- | --- | --- | --- | --- | --- |
-| orders | specified | 5 verified, 1 specified | - | [order_list](nodes/order_list.md): no built check exists for this kind of node yet | run 455bb3e1 at commit c95866c | 2026-11-10 |
+| orders | verified | 6 verified | - | - | run 86f6b809 at commit 63b0ab4 | 2026-11-10 |
 
 ## Nodes
 
@@ -24,4 +24,4 @@ This is a mock environment: `verified` means the local checks pass, and `live` c
 | [dim_customers](nodes/dim_customers.md) | marts | built | - | built 5 of 5 | name a test or check in the spec |
 | [fct_customer_orders](nodes/fct_customer_orders.md) | marts | built | - | built 5 of 5 | name a test or check in the spec |
 | [fct_orders](nodes/fct_orders.md) | marts | verified | orders | built 5 of 5, verified 6 of 6 | - |
-| [order_list](nodes/order_list.md) | screens | specified | orders | - | no built check exists for this kind of node yet |
+| [order_list](nodes/order_list.md) | screens | verified | orders | built 3 of 3, verified 3 of 3 | - |

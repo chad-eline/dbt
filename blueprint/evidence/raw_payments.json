@@ -3,12 +3,20 @@
   "stage": "verified",
   "own_stage": "verified",
   "waiting_on": [],
+  "stale": [],
   "spec_sha": "ea235c8f9ef7f8f0",
   "run": {
-    "id": "455bb3e1-6626-4999-b532-bd2c072b1f82",
-    "at": "2026-11-10T21:59:13.283837Z",
-    "git_sha": "c95866cb6e6425be2b4039a39b01637745345697",
+    "id": "86f6b809-c3c1-4ef4-aaed-c5f814454c10",
+    "at": "2026-11-10T22:09:59.734362Z",
+    "git_sha": "63b0ab4ff61f6b362c5baaf162a9b3d48e516e65",
     "git_dirty": false
+  },
+  "inputs": {
+    "models/staging/stripe/_src_stripe.yml": "9744097ac079cd8e5e4fa9734c774965607f99d0badbab985027e0d3a1c0d8ef",
+    "mock/raw/SHA256SUMS": "2f54075213b0b3067fc40e533f42b3205bf57e93c2d749f57d885ce2bbe4257f",
+    "mock/raw/jaffle_shop_customers.csv": "58093fe9d1e6c330caa5080146be61cb3fc99b6fb5a6828e5a31ae5d4cb23ed3",
+    "mock/raw/jaffle_shop_orders.csv": "2b3cd1fa0811abb24061ece535f621efad301bf92f1824e623565cdf2bb95bf6",
+    "mock/raw/stripe_payments.csv": "6a7e98a1cfd09c9ac49a63affe88d5ce3ab4d9c54ef16c5a90b2a35f7b2504b2"
   },
   "checks": [
     {"claim": "specified", "check": "design check", "result": "pass", "detail": ""},
