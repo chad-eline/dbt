@@ -9,3 +9,6 @@ dbt_internal_packages/
 mock/.data/
 mock/.runs/
 mock/.user.yml
+
+# Obsidian settings, created when the repo is opened as a vault to view the board
+.obsidian/

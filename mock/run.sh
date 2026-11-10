@@ -20,7 +20,7 @@ else
   export DBT_ENV_CUSTOM_ENV_GIT_DIRTY=false
 fi
 
-PY=(uv run --quiet --no-project --python 3.12 --with dbt-core==1.12.6 --with dbt-duckdb==1.11.1)
+PY=(uv run --quiet --no-project --python 3.12 --with dbt-core==1.12.6 --with dbt-duckdb==1.11.1 --with duckdb==2.0.0)
 
 mkdir -p "$MOCK_DATA_DIR"
 rm -f "$MOCK_DATA_DIR/dev.duckdb"
