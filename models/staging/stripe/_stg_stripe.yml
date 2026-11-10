@@ -1,0 +1,25 @@
+models:
+  - name: stg_stripe__payments
+    description: Payment attempts with cleaned names and the amount in dollars. Failed attempts are kept.
+    columns:
+      - name: payment_id
+        description: Primary key for payment attempts.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: The order paid for.
+        data_tests:
+          - not_null
+      - name: payment_status
+        description: success or fail.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - success
+                  - fail
+      - name: payment_amount
+        description: Amount in dollars.
+        data_tests:
+          - not_null

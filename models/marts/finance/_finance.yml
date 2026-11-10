@@ -1,0 +1,21 @@
+models:
+  - name: fct_orders
+    description: Every order with the amount actually paid for it. Failed payment attempts do not count.
+    columns:
+      - name: order_id
+        description: Primary key for orders.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: The customer who placed the order.
+        data_tests:
+          - not_null
+      - name: order_date
+        description: Date the order was placed.
+        data_tests:
+          - not_null
+      - name: amount
+        description: Sum of the order's successful payments in dollars, 0 when it has none.
+        data_tests:
+          - not_null
