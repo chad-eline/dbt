@@ -1,6 +1,7 @@
 ---
 environment: mock
 vault_root: ..
+project_root: ..
 ---
 
 # Jaffle shop

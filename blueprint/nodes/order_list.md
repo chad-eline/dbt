@@ -1,6 +1,7 @@
 ---
 stage: specified
 layer: screens
+resource: mock/screens/order_list.html
 reads: [fct_orders]
 ---
 

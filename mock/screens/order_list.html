@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders - Jaffle shop (mock)</title>
+<!--
+  Mock of the Order list screen (blueprint/nodes/order_list.md). One static file, no build step.
+  It reads the extract written by mock/extract_screens.py.
+
+  What the screen check relies on:
+    data-element="N"      the element with callout N in the node's Elements table
+    data-bound="a, b"     the columns that element is bound to
+    data-state-view="s"   what is shown in state s; hidden otherwise
+    body data-ready       "true" once the page has finished rendering
+    body data-state       ok, empty, loading, error, or stale; ?state=<name> forces one
+    body data-errors      script errors, empty when there are none
+-->
+<style>
+  :root {
+    --ink: #1f2328; --muted: #57606a; --line: #d0d7de; --panel: #f6f8fa; --accent: #0b5cad;
+    --warn-bg: #fff4d6; --warn-ink: #5c4400; --err-bg: #ffebe9; --err-ink: #8a1f17;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff;
+         font: 15px/1.45 system-ui, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 10px 16px;
+         background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar nav { display: flex; gap: 20px; flex: 1; }
+  .bar a { color: var(--ink); font-weight: 600; text-decoration: none;
+           border-bottom: 2px solid var(--ink); }
+  .bar .soon, .bar .tag { color: var(--muted); }
+  .bar .tag { font-size: 13px; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 24px; margin: 8px 0 16px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  legend, label { font-size: 13px; color: var(--muted); }
+  legend { padding: 0; width: 100%; }
+  label { display: grid; gap: 2px; }
+  input, select, button { font: inherit; color: var(--ink); background: #fff; min-height: 36px;
+                          padding: 4px 10px; border: 1px solid #8c959f; border-radius: 6px; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+  .tile { flex: 1 1 200px; max-width: 280px; padding: 10px 14px; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 8px; display: grid; }
+  .tile .label { font-size: 13px; color: var(--muted); }
+  .tile .value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line);
+          background: var(--panel); }
+  .note.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #d4a72c; }
+  .note.err { background: var(--err-bg); color: var(--err-ink); border-color: #cf5a50; }
+  .note button { margin-left: 8px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 440px;
+          font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding: 8px 12px; font-size: 13px; color: var(--muted); }
+  th, td { padding: 8px 12px; text-align: left; border-top: 1px solid var(--line); }
+  th { background: var(--panel); font-size: 13px; }
+  .num { text-align: right; }
+  .skel { display: inline-block; width: 70%; height: 10px; border-radius: 5px; background: #e1e4e8; }
+  footer { margin: 12px 0 24px; font-size: 13px; color: var(--muted); }
+  code { font-family: ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body data-ready="false" data-state="loading" data-errors="">
+<header class="bar">
+  <strong>Jaffle shop</strong>
+  <nav aria-label="Sections">
+    <a href="#" aria-current="page">Orders</a>
+    <span class="soon">Customers</span>
+  </nav>
+  <span class="tag">Mock: local data, nothing deployed</span>
+</header>
+
+<main>
+  <h1>Orders</h1>
+
+  <p class="note warn" data-state-view="stale" role="status" hidden>
+    This data is more than a day old. It was extracted <span data-slot="extracted"></span>.
+  </p>
+
+  <form class="filters" onsubmit="return false">
+    <fieldset data-element="1" data-bound="order_date">
+      <legend>Order date</legend>
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+    </fieldset>
+    <label data-element="2" data-bound="customer_id">Customer
+      <select id="customer"><option value="">All customers</option></select>
+    </label>
+    <button type="button" id="clear">Clear filters</button>
+  </form>
+
+  <section class="tiles" aria-live="polite" aria-label="Totals for the orders in view">
+    <div class="tile" data-element="3" data-bound="order_id">
+      <span class="label">Orders</span><span class="value" id="count">-</span>
+    </div>
+    <div class="tile" data-element="4" data-bound="amount">
+      <span class="label">Amount paid</span><span class="value" id="total">-</span>
+    </div>
+  </section>
+
+  <p class="note" data-state-view="loading" role="status" hidden>Loading orders...</p>
+  <p class="note err" data-state-view="error" role="alert" hidden>
+    <strong>The orders could not be loaded.</strong> <span id="error-detail"></span>
+    Last good extract: <span data-slot="extracted">none</span>.
+    <button type="button" id="retry">Try again</button>
+  </p>
+  <p class="note" data-state-view="empty" role="status" hidden>
+    No orders match these filters.
+    <button type="button" id="clear-empty">Clear filters</button>
+  </p>
+
+  <div class="scroll" id="table-region" tabindex="0" role="region" aria-label="Orders table">
+    <table data-element="5" data-bound="order_id, customer_id, order_date, amount">
+      <caption>Orders in view, newest first</caption>
+      <thead>
+        <tr>
+          <th scope="col">Order</th><th scope="col">Customer</th>
+          <th scope="col">Order date</th><th scope="col" class="num">Amount paid</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer data-element="6">
+    Source: <code id="source">-</code>, <span id="row-count">-</span> rows,
+    extracted <span data-slot="extracted">-</span>
+  </footer>
+</main>
+
+<script src="../.data/screens/order_list.data.js"></script>
+<script>
+(function () {
+  var body = document.body;
+  var problems = [];
+  window.addEventListener('error', function (event) {
+    problems.push(event.message || 'script error');
+    body.setAttribute('data-errors', problems.join('; '));
+  });
+
+  var BOUND = ['order_id', 'customer_id', 'order_date', 'amount'];
+  var DAY = 24 * 60 * 60 * 1000;
+  var forced = new URLSearchParams(location.search).get('state');
+  var extract = window.EXTRACT;
+  var byId = function (id) { return document.getElementById(id); };
+
+  function show(state) {
+    body.setAttribute('data-state', state);
+    document.querySelectorAll('[data-state-view]').forEach(function (view) {
+      view.hidden = view.getAttribute('data-state-view') !== state;
+    });
+    body.setAttribute('data-ready', 'true');
+  }
+  function fill(slot, text) {
+    document.querySelectorAll('[data-slot="' + slot + '"]').forEach(function (node) {
+      node.textContent = text;
+    });
+  }
+  function money(value) {
+    return '$' + Number(value).toLocaleString('en-US',
+      { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function setValue(input, value) {       // keep the attribute in step, so a dumped page shows it
+    input.value = value;
+    input.setAttribute('value', value);
+  }
+
+  if (extract) {
+    fill('extracted', extract.extracted_at.replace('T', ' ').replace('+00:00', ' UTC'));
+    byId('source').textContent = extract.source;
+    byId('row-count').textContent = extract.row_count;
+  }
+
+  if (forced === 'loading') {
+    byId('rows').innerHTML = new Array(6).join(
+      '<tr><td><span class="skel"></span></td><td><span class="skel"></span></td>' +
+      '<td><span class="skel"></span></td><td class="num"><span class="skel"></span></td></tr>');
+    return show('loading');
+  }
+  if (!extract || forced === 'error') {
+    byId('error-detail').textContent = extract
+      ? 'This is the error state, forced for review.'
+      : 'The extract file is missing. Run mock/run.sh to write it.';
+    byId('table-region').hidden = true;
+    byId('retry').addEventListener('click', function () { location.reload(); });
+    return show('error');
+  }
+
+  var missing = BOUND.filter(function (column) { return extract.columns.indexOf(column) < 0; });
+  if (missing.length) {
+    throw new Error('the extract is missing bound columns: ' + missing.join(', '));
+  }
+  var at = {};
+  extract.columns.forEach(function (column, i) { at[column] = i; });
+  var orders = extract.rows.map(function (row) {
+    return { order_id: row[at.order_id], customer_id: row[at.customer_id],
+             order_date: row[at.order_date], amount: row[at.amount] };
+  });
+
+  var dates = orders.map(function (o) { return o.order_date; }).sort();
+  var first = dates[0] || '', last = dates[dates.length - 1] || '';
+  var customers = Array.from(new Set(orders.map(function (o) { return o.customer_id; })))
+    .sort(function (a, b) { return a - b; });
+  customers.forEach(function (id) {
+    var option = document.createElement('option');
+    option.value = id;
+    option.textContent = 'Customer ' + id;
+    byId('customer').appendChild(option);
+  });
+
+  function reset() {
+    setValue(byId('from'), first);
+    setValue(byId('to'), last);
+    byId('customer').value = '';
+    render();
+  }
+
+  function render() {
+    var from = byId('from').value, to = byId('to').value, customer = byId('customer').value;
+    var view = forced === 'empty' ? [] : orders.filter(function (o) {
+      return (!from || o.order_date >= from) && (!to || o.order_date <= to) &&
+             (!customer || String(o.customer_id) === customer);
+    });
+    byId('count').textContent = view.length;
+    byId('total').textContent = money(view.reduce(function (sum, o) { return sum + o.amount; }, 0));
+    var rows = byId('rows');
+    rows.textContent = '';
+    view.forEach(function (o) {
+      var tr = document.createElement('tr');
+      [o.order_id, o.customer_id, o.order_date, money(o.amount)].forEach(function (text, i) {
+        var td = document.createElement('td');
+        td.textContent = text;
+        if (i === 3) { td.className = 'num'; }
+        tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+    byId('table-region').hidden = view.length === 0;
+    var old = forced === 'stale' || Date.now() - Date.parse(extract.extracted_at) > DAY;
+    show(view.length === 0 ? 'empty' : old ? 'stale' : 'ok');
+  }
+
+  ['from', 'to'].forEach(function (id) {
+    byId(id).addEventListener('change', function () { setValue(byId(id), byId(id).value); render(); });
+  });
+  byId('customer').addEventListener('change', render);
+  byId('clear').addEventListener('click', reset);
+  byId('clear-empty').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>
