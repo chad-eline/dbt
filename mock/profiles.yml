@@ -1,0 +1,13 @@
+# Local profile for the mock build. Nothing here points at a real warehouse.
+# MOCK_DATA_DIR is set by mock/run.sh.
+default:
+  target: mock
+  outputs:
+    mock:
+      type: duckdb
+      path: "{{ env_var('MOCK_DATA_DIR') }}/dev.duckdb"
+      threads: 1
+      attach:
+        - path: "{{ env_var('MOCK_DATA_DIR') }}/raw.duckdb"
+          alias: raw
+          read_only: true

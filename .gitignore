@@ -4,3 +4,8 @@ target/
 dbt_packages/
 logs/
 dbt_internal_packages/
+
+# mock build: local state
+mock/.data/
+mock/.runs/
+mock/.user.yml
