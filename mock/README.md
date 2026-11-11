@@ -1,27 +1,20 @@
 # Mock build
 
-A local build of this project for developing the blueprint skills. Nothing is deployed.
+A local build of this project for trying out the blueprint skill. Nothing is deployed.
 
 ```bash
 mock/run.sh
 ```
 
 It rebuilds the raw data from `mock/raw/` into a local DuckDB file, runs `dbt build` (models and
-tests), writes the data each mock screen shows, and keeps the run's evidence in
+tests), writes the data each mock screen shows, and keeps the run's artifacts in
 `mock/.runs/<invocation id>/`: dbt's `manifest.json`, `run_results.json`, and `catalog.json`, plus
-`inputs.json` (hashes of the code and raw data the build started from) and `checks.json` and
-screenshots from the screen check. `mock/.runs/latest` names the most recent run.
+`inputs.json` (hashes of the code and raw data the build started from). `mock/.runs/latest` names
+the most recent run.
 
-It then brings the blueprint up to date from that evidence: it checks the screens, sets each node's
-stage (`sync`), and regenerates the board and tracker (`render`). Those steps need the blueprint
-script from the agent toolkit; set `BLUEPRINT_PY` if it is not at the default path in `run.sh`.
-
-It needs `uv`. The dbt and DuckDB versions are pinned in the script. The screen check drives a
-headless browser through `mock/browser.sh` (Edge on Windows, reached from WSL, unless
-`MOCK_BROWSER` names another).
-
-To move a node's stage: commit the change, run `mock/run.sh` on the clean tree, then commit what it
-wrote under `blueprint/`. A run on a tree with uncommitted changes is recorded as such.
+It needs `uv`. The dbt and DuckDB versions are pinned in the script. `mock/browser.sh` renders a
+page in a headless browser (Edge on Windows, reached from WSL, unless `MOCK_BROWSER` names
+another).
 
 | Path | In git | What it is |
 | --- | --- | --- |

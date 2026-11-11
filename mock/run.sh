@@ -1,13 +1,9 @@
 #!/usr/bin/env bash
 # One command for the mock build: load raw data, build and test with dbt on a local DuckDB,
-# check the mock screens, keep this run's artifacts, and bring the blueprint up to date from
-# them. Nothing is deployed.
+# write the data each mock screen shows, and keep this run's artifacts. Nothing is deployed.
 #
 #   mock/run.sh            build and test everything
 #   mock/run.sh <args>     pass extra arguments to `dbt build`, for example --select fct_orders
-#
-# BLUEPRINT_PY names the blueprint script. When it cannot be found, the build still runs and the
-# screen check, sync, and render are skipped.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -50,17 +46,8 @@ mv mock/.runs/.inputs.json "$run_dir/inputs.json"
 cp target/catalog.json "$run_dir/"
 echo "$run_id" > mock/.runs/latest
 
-# The data each mock screen shows. A failed extract is not fatal: the screen check reports it.
+# The data each mock screen shows. A failed extract does not stop the build.
 "${PY[@]}" python mock/extract_screens.py "$MOCK_DATA_DIR" mock/screens || true
 
 echo "artifacts: $run_dir (git ${DBT_ENV_CUSTOM_ENV_GIT_SHA:0:7}, dirty=$DBT_ENV_CUSTOM_ENV_GIT_DIRTY)"
-
-BLUEPRINT_PY="${BLUEPRINT_PY:-$HOME/ai-agent-toolkit/.claude/skills/blueprint/scripts/blueprint.py}"
-if [ -f "$BLUEPRINT_PY" ]; then
-  python3 "$BLUEPRINT_PY" screens blueprint --run "$run_dir" --browser "$ROOT/mock/browser.sh"
-  python3 "$BLUEPRINT_PY" sync blueprint --run "$run_dir"
-  python3 "$BLUEPRINT_PY" render blueprint
-else
-  echo "blueprint script not found at $BLUEPRINT_PY: skipped the screen check, sync, and render"
-fi
 exit "$status"
